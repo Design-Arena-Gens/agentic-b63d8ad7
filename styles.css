@@ -1,0 +1,115 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Fredoka', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #1d1d1f;
+  background: #f7fbff;
+  display: flex;
+  flex-direction: column;
+}
+.app-header, .app-footer {
+  text-align: center;
+  padding: 16px 12px;
+}
+.title {
+  margin: 8px auto 0;
+  font-weight: 700;
+  font-size: clamp(24px, 3.5vw, 44px);
+  letter-spacing: 0.5px;
+}
+.app-main {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 8px 16px 20px;
+}
+.scene {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  border: 2px solid #e6f0f8;
+  background: linear-gradient(180deg, #e9f7ff 0%, #ffffff 100%);
+}
+.scene-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.controls {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 12px 16px;
+  align-items: center;
+  margin-top: 16px;
+}
+.btn {
+  appearance: none;
+  border: 2px solid #cfe7fb;
+  background: #fff;
+  color: #1d1d1f;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,0.09); }
+.btn:active { transform: translateY(0); box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
+.btn.primary { background: #2979ff; color: white; border-color: #2979ff; }
+.btn[hidden] { display: none; }
+
+.line {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: clamp(16px, 2.2vw, 22px);
+}
+.hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #5a6b7c;
+}
+
+/* Animations */
+.sun { transform-origin: 120px 100px; animation: sun-bob 6s ease-in-out infinite; }
+.sun-rays { animation: sun-spin 16s linear infinite; transform-origin: 0 0; }
+
+.apple { transform-origin: 400px 320px; animation: apple-bob 3.2s ease-in-out infinite; }
+.face .eye { transform-origin: center; animation: blink 5.5s ease-in-out infinite; }
+.face .mouth { stroke-linecap: round; }
+.sparkle path { filter: url(#glow); }
+.sparkles .sparkle { opacity: 0; animation: sparkle 2.4s ease-in-out infinite; }
+.sparkles .sparkle:nth-child(1) { animation-delay: 0s; }
+.sparkles .sparkle:nth-child(2) { animation-delay: 0.4s; }
+.sparkles .sparkle:nth-child(3) { animation-delay: 0.8s; }
+.sparkles .sparkle:nth-child(4) { animation-delay: 1.2s; }
+.sparkles .sparkle:nth-child(5) { animation-delay: 1.6s; }
+
+/* Speaking state intensifies the smile, sparkles, and bob */
+.scene.speaking .apple { animation-duration: 2.2s; }
+.scene.speaking .face .mouth { animation: smile 1.6s ease-in-out infinite; }
+.scene.speaking .sparkles .sparkle { animation-duration: 1.4s; }
+
+@keyframes sun-spin { to { transform: rotate(360deg); } }
+@keyframes sun-bob { 0%,100% { transform: translate(0,0); } 50% { transform: translate(0,4px); } }
+@keyframes apple-bob { 0%,100% { transform: translate(0,0); } 50% { transform: translate(0,-6px); } }
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.05); }
+}
+@keyframes sparkle {
+  0% { opacity: 0; transform: scale(0.6) rotate(0deg); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.15) rotate(45deg); }
+}
+@keyframes smile {
+  0%, 100% { stroke-width: 6; d: path('M -28 20 Q 0 40 28 20'); }
+  50% { stroke-width: 7.5; d: path('M -28 18 Q 0 46 28 18'); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .sun, .sun-rays, .apple, .sparkles .sparkle, .face .eye, .scene.speaking .face .mouth { animation: none !important; }
+}
+
+.app-footer { color: #6a7a8a; }

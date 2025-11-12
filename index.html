@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A is for Apple</title>
+    <meta name="description" content="A cartoon red apple with a happy face, sparkles, and narration." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header" role="banner">
+      <h1 aria-label="A is for Apple" class="title">A is for Apple</h1>
+    </header>
+
+    <main class="app-main" role="main">
+      <section class="scene" aria-label="Cartoon apple on a table under the sun">
+        <!-- Inline SVG scene -->
+        <svg class="scene-svg" viewBox="0 0 800 500" role="img" aria-labelledby="sceneTitle sceneDesc">
+          <title id="sceneTitle">Happy red apple on a table under the sun</title>
+          <desc id="sceneDesc">A smiling red apple sits on a wooden table with sparkles around it and the sun shining above.</desc>
+
+          <!-- Sky background -->
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#bfe7ff"/>
+              <stop offset="100%" stop-color="#e7f7ff"/>
+            </linearGradient>
+            <radialGradient id="appleGrad" cx="40%" cy="35%" r="70%">
+              <stop offset="0%" stop-color="#ff6b6b"/>
+              <stop offset="60%" stop-color="#ff2f2f"/>
+              <stop offset="100%" stop-color="#cc0f0f"/>
+            </radialGradient>
+            <linearGradient id="tableGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#8b5a2b"/>
+              <stop offset="100%" stop-color="#a96e35"/>
+            </linearGradient>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <rect x="0" y="0" width="800" height="500" fill="url(#skyGrad)"/>
+
+          <!-- Sun -->
+          <g class="sun" transform="translate(120,100)">
+            <circle r="45" fill="#ffd83d" />
+            <g class="sun-rays" stroke="#ffd83d" stroke-width="8" stroke-linecap="round">
+              <line x1="0" y1="-80" x2="0" y2="-105" />
+              <line x1="56" y1="-56" x2="74" y2="-74" />
+              <line x1="80" y1="0" x2="105" y2="0" />
+              <line x1="56" y1="56" x2="74" y2="74" />
+              <line x1="0" y1="80" x2="0" y2="105" />
+              <line x1="-56" y1="56" x2="-74" y2="74" />
+              <line x1="-80" y1="0" x2="-105" y2="0" />
+              <line x1="-56" y1="-56" x2="-74" y2="-74" />
+            </g>
+          </g>
+
+          <!-- Table -->
+          <rect class="table" x="0" y="360" width="800" height="140" fill="url(#tableGrad)" />
+
+          <!-- Apple group -->
+          <g class="apple" transform="translate(400,320)">
+            <!-- Body -->
+            <circle class="apple-body" cx="0" cy="0" r="85" fill="url(#appleGrad)" />
+            <!-- Shine -->
+            <ellipse cx="-25" cy="-35" rx="20" ry="28" fill="#fff" opacity="0.35" filter="url(#glow)"/>
+            <!-- Stem -->
+            <path d="M 0 -85 C 4 -112, 22 -120, 28 -140" stroke="#5a3a1d" stroke-width="10" fill="none" stroke-linecap="round" />
+            <!-- Leaf -->
+            <path d="M 18 -120 C 60 -140, 88 -116, 60 -98 C 32 -80, 0 -98, 18 -120 Z" fill="#3cb371" />
+
+            <!-- Face -->
+            <g class="face">
+              <!-- Eyes -->
+              <ellipse class="eye eye-left" cx="-28" cy="-10" rx="8" ry="12" fill="#2b2b2b" />
+              <ellipse class="eye eye-right" cx="28" cy="-10" rx="8" ry="12" fill="#2b2b2b" />
+              <!-- Cheeks -->
+              <circle cx="-48" cy="12" r="8" fill="#ff8ea0" opacity="0.7"/>
+              <circle cx="48" cy="12" r="8" fill="#ff8ea0" opacity="0.7"/>
+              <!-- Mouth -->
+              <path class="mouth" d="M -28 20 Q 0 40 28 20" fill="none" stroke="#2b2b2b" stroke-width="6" stroke-linecap="round"/>
+            </g>
+
+            <!-- Sparkles -->
+            <g class="sparkles" fill="#ffffff">
+              <g class="sparkle" transform="translate(-70,-20)">
+                <path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" opacity="0.9"/>
+              </g>
+              <g class="sparkle" transform="translate(70,-10)">
+                <path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" opacity="0.95"/>
+              </g>
+              <g class="sparkle" transform="translate(0,-70)">
+                <path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" opacity="0.85"/>
+              </g>
+              <g class="sparkle" transform="translate(-40,60)">
+                <path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" opacity="0.8"/>
+              </g>
+              <g class="sparkle" transform="translate(48,50)">
+                <path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" opacity="0.9"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </section>
+
+      <section class="controls" aria-label="Playback controls">
+        <button id="playBtn" class="btn primary" aria-describedby="lineText">Play</button>
+        <button id="replayBtn" class="btn" aria-describedby="lineText" hidden>Replay</button>
+        <p id="lineText" class="line" aria-live="polite">A is for Apple, red and sweet, Crunchy and juicy ? a tasty treat!</p>
+        <p class="hint">Tip: Click Play to hear the rhyme.</p>
+      </section>
+    </main>
+
+    <footer class="app-footer" role="contentinfo">
+      <small>? <span id="year"></span> Alphabet Fun</small>
+    </footer>
+
+    <script src="/script.js" defer></script>
+  </body>
+</html>
